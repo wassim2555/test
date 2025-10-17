@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {% block body %}{% endblock %}
+        <table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Nombre de Matériels</th>
+        <th>Date de Production</th>
+        <th>Status</th>
+        <th>Modifier</th>
+        <th>Détails</th>
+        <th>Supprimer</th>
+    </tr>
+
+    {% for i in listusine %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.nom }}</td>
+            <td>{{ i.nbmateriel }}</td>
+            <td>{{ i.dateproduction|date('Y-m-d') }}</td>
+            <td>{{ i.statut }}</td>
+            <td>
+                <a href="{{ path('app_usine_update', {'id': i.id}) }}">✏️ Modifier</a>
+            </td>
+            <td>
+                <a href="{{ path('app_usine_details', {'id': i.id}) }}">🔍 Détails</a>
+            </td>
+            <td>
+                <a href="{{ path('app_usine_delete', {'id': i.id}) }}"
+                   onclick="return confirm('Voulez-vous vraiment supprimer cette usine ?')">🗑️ Supprimer</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="8">Aucune usine trouvée.</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{{ path('app_usine_create') }}" class="btn btn-success">
+    ➕ Ajouter une usine
+</a>
+    </body>
+</html>
